@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+:root {
+  /* Ink-ledger palette: a registry, not a dashboard. */
+  --color-bg: #0b0f1a;
+  --color-bg-raised: #121828;
+  --color-panel: #161f34;
+  --color-panel-2: #1c2740;
+  --color-border: #2a3654;
+  --color-border-soft: #202b45;
+
+  --color-ink: #eef1f8;
+  --color-ink-muted: #94a1bd;
+  --color-ink-faint: #5c6889;
+
+  --color-brass: #c79a56;
+  --color-brass-strong: #e2b876;
+  --color-brass-dim: #8a6b3c;
+
+  --color-valid: #35b07a;
+  --color-valid-bg: #12261e;
+  --color-revoked: #e2574c;
+  --color-revoked-bg: #2a1616;
+  --color-pending: #d9a441;
+  --color-pending-bg: #2a2213;
+
+  --font-display: Iowan Old Style, "Sitka Text", "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: ui-sans-serif, "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", "IBM Plex Mono", Menlo, Consolas, monospace;
+}
+
+@theme inline {
+  --color-bg: var(--color-bg);
+  --color-bg-raised: var(--color-bg-raised);
+  --color-panel: var(--color-panel);
+  --color-panel-2: var(--color-panel-2);
+  --color-border: var(--color-border);
+  --color-border-soft: var(--color-border-soft);
+  --color-ink: var(--color-ink);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-ink-faint: var(--color-ink-faint);
+  --color-brass: var(--color-brass);
+  --color-brass-strong: var(--color-brass-strong);
+  --color-brass-dim: var(--color-brass-dim);
+  --color-valid: var(--color-valid);
+  --color-valid-bg: var(--color-valid-bg);
+  --color-revoked: var(--color-revoked);
+  --color-revoked-bg: var(--color-revoked-bg);
+  --color-pending: var(--color-pending);
+  --color-pending-bg: var(--color-pending-bg);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(238, 241, 248, 0.028) 0px,
+      rgba(238, 241, 248, 0.028) 1px,
+      transparent 1px,
+      transparent 34px
+    );
+}
+
+::selection {
+  background: var(--color-brass);
+  color: #16110a;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
